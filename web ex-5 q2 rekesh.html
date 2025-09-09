@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #b22222;
+      color: white;
+      padding: 15px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+    .cakes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+    .cake {
+      text-align: center;
+    }
+    .cake img {
+      width: 180px;
+      height: 150px;
+      border-radius: 10px;
+    }
+    .cake p {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    h2 {
+      margin: 20px 0;
+      color: #333;
+    }
+    .order-box {
+      background: #fff;
+      width: 350px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .result h3 {
+      color: green;
+    }
+    .result p {
+      background: green;
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header>CAKE SHOP</header>
+
+  <!-- Cake Images -->
+  <div class="cakes">
+    <div class="cake">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI5lQek-dMRi84PZ0hwU0NpM-6oIjLWBijWQ&s" alt="Rainbow Cake">
+      <p>Rainbow Cake – Rs. 300</p>
+    </div>
+    <div class="cake">
+      <img src="https://api.floraindia.com/upload/x8i2a54tpp1754035623750.webp" alt="Chocolate Cake">
+      <p>Chocolate Cake – Rs. 200</p>
+    </div>
+    <div class="cake">
+      <img src="https://prashantcakes.com/wp-content/uploads/2025/01/Red-Velvet-Birthday-Cake-scaled.jpeg" alt="Red Velvet Cake">
+      <p>Red Velvet Cake – Rs. 250</p>
+    </div>
+    <div class="cake">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0_tbrJhFqRBvlE7U2ICxmKMfmAS80QxP_naYKScnbLyK_zrqKmX7dRX5KbrHRUV0zhJE7OcXxrbn-phcibPiCD5rG5_S2dBiJrBfKgB1SxheGEdBFd_VfFOqFR9BPQqnp_ZIeWgtpX8L6/s640/DSC07710.JPG" alt="Black Forest Cake">
+      <p>Black Forest Cake – Rs. 350</p>
+    </div>
+  </div>
+
+  <!-- Order Form -->
+  <h2>Order Cake</h2>
+  <div class="order-box">
+    <label>Rainbow Cake (Quantity)</label>
+    <input type="number" id="rainbow" min="0" value="0">
+    
+    <label>Chocolate Cake (Quantity)</label>
+    <input type="number" id="chocolate" min="0" value="0">
+    
+    <label>Red Velvet Cake (Quantity)</label>
+    <input type="number" id="redvelvet" min="0" value="0">
+    
+    <label>Black Forest Cake (Quantity)</label>
+    <input type="number" id="blackforest" min="0" value="0">
+
+    <button onclick="calculateBill()">Place Order</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateBill() {
+      let rainbow = parseInt(document.getElementById("rainbow").value) || 0;
+      let chocolate = parseInt(document.getElementById("chocolate").value) || 0;
+      let redvelvet = parseInt(document.getElementById("redvelvet").value) || 0;
+      let blackforest = parseInt(document.getElementById("blackforest").value) || 0;
+
+      let total = (rainbow * 300) + (chocolate * 200) + (redvelvet * 250) + (blackforest * 350);
+
+      let resultBox = document.getElementById("result");
+      if (total > 0) {
+        resultBox.innerHTML = `
+          <h3>Purchase Order Bill!!!</h3>
+          <p>Total Price: Rs. ${total}</p>
+        `;
+      } else {
+        resultBox.innerHTML = `<h3 style="color:red;">Please select at least 1 cake.</h3>`;
+      }
+    }
+  </script>
+</body>
+</html>
